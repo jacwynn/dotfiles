@@ -1199,6 +1199,12 @@ require('lazy').setup({
       -- - sr)'  - [S]urround [R]eplace [)] [']
       require('mini.surround').setup()
 
+      -- Icon provider -- just the icon data/lookup, no UI of its own. Used by
+      -- render-markdown.nvim (see lua/custom/plugins/render-markdown.lua) for
+      -- code-block language icons, instead of adding nvim-web-devicons as a
+      -- second icon source.
+      require('mini.icons').setup()
+
       -- Simple and easy statusline.
       --  You could remove this setup call if you don't like it,
       --  and try some other statusline plugin
