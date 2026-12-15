@@ -1145,8 +1145,14 @@ require('lazy').setup({
     -- change the command in the config to whatever the name of that colorscheme is.
     --
     -- If you want to see what colorschemes are already installed, you can use `:Telescope colorscheme`.
+    --
+    -- NOTE: The active colorscheme is chosen by lua/custom/omarchy-theme.lua,
+    -- which follows the Omarchy desktop theme. tokyonight stays here as its
+    -- fallback (and is what Omarchy's own Tokyo Night theme uses) -- loaded
+    -- lazily by `:colorscheme`, with this setup applied whenever it is.
     'folke/tokyonight.nvim',
-    priority = 1000, -- Make sure to load this before all the other start plugins.
+    lazy = true,
+    priority = 1000,
     config = function()
       ---@diagnostic disable-next-line: missing-fields
       require('tokyonight').setup {
@@ -1154,11 +1160,6 @@ require('lazy').setup({
           comments = { italic = false }, -- Disable italics in comments
         },
       }
-
-      -- Load the colorscheme here.
-      -- Like many other themes, this one has different styles, and you could load
-      -- any other, such as 'tokyonight-storm', 'tokyonight-moon', or 'tokyonight-day'.
-      vim.cmd.colorscheme 'tokyonight-night'
     end,
   },
 
@@ -1261,7 +1262,7 @@ require('lazy').setup({
         group = vim.api.nvim_create_augroup('custom-statusline-arrows-hl', { clear = true }),
         callback = resolve_statusline_colors,
       })
-      resolve_statusline_colors() -- safe to call now: tokyonight (priority 1000) already loaded
+      resolve_statusline_colors() -- safe to call now: the colorscheme (custom/omarchy-theme, priority 1000) is already set
 
       ---@param fg_hl string highlight group whose bg becomes the arrow's fg (the segment being left, for '->', or entered, for '<-')
       ---@param bg_hl string highlight group whose bg becomes the arrow's bg (the segment being entered, for '->', or left, for '<-')
